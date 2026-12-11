@@ -31,4 +31,4 @@ app.get('/download/:folder', (req, res) => {
   let file = path.join(folder, 'index.html');
   if(fs.existsSync(file)){ res.download(file, 'MyApp.html'); } else { res.send('File nahi mili'); }
 });
-app.listen(PORT, () => { console.log('NOMAN SERVER Chal Raha Hai - Port ' + PORT); });
+module.exports = app;
