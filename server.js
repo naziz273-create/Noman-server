@@ -127,7 +127,7 @@ iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;backgrou
 let myApps = JSON.parse(localStorage.getItem('my_maker_apps')||'[]');
 let selIcon='🛒';
 let icons=['🛒','🏫','👤','📱','💼','🍔','🍕','👗','💇','🏋️','🚗','🏠','💊','📚','🎮','🎵','📸','💰','🕌','⚽','🎓','🏥'];
-let APK_LINK = "https://github.com/naziz273/noman-server/releases/download/V1/NomanAppStudio_20483007.apk";
+let APK_LINK = "https://github.com/naziz273-create/Noman-server/releases/download/V1/NomanAppStudio_20483007.apk";
 function buildGallery(){
  let h=''; icons.forEach(ic=>{ h+='<button type="button" class="iconBtn'+(ic===selIcon?' sel':'')+'" onclick="pickIcon(\\''+ic+'\\',this)">'+ic+'</button>'; });
  document.getElementById('iconGrid').innerHTML=h;
