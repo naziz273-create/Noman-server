@@ -3,6 +3,23 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 
+// Manifest - Ye APK banane ke liye ID Card hai
+app.get('/manifest.json', (req, res) => {
+res.json({
+name: "My App Maker - By Noman",
+short_name: "App Maker",
+description: "Apni App Khud Banao - By Noman Aziz Jhang. Dukaan, School aur Personal Apps banao, Download karo aur APK banao.",
+start_url: "/",
+display: "standalone",
+background_color: "#0F2A44",
+theme_color: "#0F2A44",
+icons: [
+{ src: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png", sizes: "512x512", type: "image/png", purpose: "any" },
+{ src: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png", sizes: "192x192", type: "image/png", purpose: "any" }
+]
+});
+});
+
 app.get('/', (req, res) => {
 res.send(`<!DOCTYPE html>
 <html>
@@ -10,6 +27,9 @@ res.send(`<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My App Maker - By Noman</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0F2A44">
+<meta name="description" content="Apni App Khud Banao - By Noman Aziz Jhang. Dukaan, School aur Personal Apps banao, Download karo aur APK banao.">
 <style>
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#F2F4F7}
@@ -50,8 +70,8 @@ iframe{width:100%;height:280px;border:1px solid #ddd;border-radius:10px;backgrou
 <div class="apkBox">
 <p style="font-size:13px;line-height:1.6"><b>Ab bahar kahin nahi jana! Sab yahin hoga.</b></p>
 <div class="step"><b>Step 1:</b> App banao ya Link daalo.</div>
-<div class="step"><b>Step 2:</b> <b>APK Banao - Yahi Se</b> dabao. Tumhari file tayyar ho jayegi.</div>
-<div class="step"><b>Step 3:</b> Neeche hi Builder khul jayega. Wahi se <b>APK Download</b> karo, Play Store jesi APK!</div>
+<div class="step"><b>Step 2:</b> <b>APK Banao - Yahi Se</b> dabao.</div>
+<div class="step"><b>Step 3:</b> Neeche hi Builder khul jayega. Wahi se <b>Package For Stores &gt; Android &gt; Download APK</b> karo.</div>
 <button class="red" onclick="openInnerBuilder()">🏭 APK Banao - Yahi Se - Meri Website Me Hi</button>
 <button class="blue" onclick="installAsApp()">📱 Is App Ko Mobile Me Install Karo - Play Store Jesi</button>
 <div id="apkBuilder">
@@ -132,13 +152,13 @@ function openInnerBuilder(){
  let d=downloadCurrent(); if(!d) return;
  document.getElementById('apkBuilder').style.display='block';
  document.getElementById('apkFrame').src='https://www.pwabuilder.com/';
- document.getElementById('apkStatus').innerText='✅ '+d.name+' ki file tayyar hai! Ab neeche wale Builder me us file ko Upload kar do. Tum abhi bhi meri website ke andar hi ho, bahar nahi gaye.';
+ document.getElementById('apkStatus').innerText='✅ '+d.name+' ki file tayyar hai! Ab neeche wale Builder me apni website ka link daalo: https://noman-server-nu.vercel.app';
  document.getElementById('apkBuilder').scrollIntoView({behavior:'smooth'});
- alert(d.name+' tayyar hai! Ab neeche hi Builder khul gaya hai, isi me APK banao. Bahar nahi jana.');
+ alert(d.name+' tayyar hai! Ab neeche hi Builder khul gaya hai.');
 }
 function closeInnerBuilder(){ document.getElementById('apkBuilder').style.display='none'; document.getElementById('apkFrame').src=''; }
 function installAsApp(){
- alert('Mobile me Install karne ke liye: Browser ke 3 dot (⋮) dabao > Add to Home Screen / Install App dabao. Tumhari App Home Screen par aa jayegi, bilkul Play Store wali App jesi, bina APK ke!');
+ alert('Mobile me Install karne ke liye: Browser ke 3 dot (⋮) dabao > Add to Home Screen / Install App dabao. Tumhari App Home Screen par aa jayegi, bilkul Play Store wali App jesi!');
 }
 function makeLinkCode(link,name){
  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><style>body{margin:0}iframe{width:100%;height:100vh;border:0}</style></head><body><iframe src="'+link+'"></iframe></body></html>';
@@ -155,7 +175,7 @@ function makeFromLink(){
  myApps.push({name:name,code:code,icon:selIcon,color:selColor,link:link});
  localStorage.setItem('my_maker_apps',JSON.stringify(myApps));
  showApps();
- alert(name+' Ban Gayi! Ab APK Builder se isi website me APK banao.');
+ alert(name+' Ban Gayi!');
 }
 function downloadLinkApp(){
  let link=document.getElementById('webLink').value.trim();
