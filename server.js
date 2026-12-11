@@ -7,7 +7,7 @@ app.get('/manifest.json', (req, res) => {
 res.json({
 name: "Noman App Studio - By Noman Aziz",
 short_name: "Noman App Studio",
-description: "Pakistan ka apna App Maker. Dukaan, School aur Personal Apps banao, sirf Link share karo. By Noman Aziz - Jhang.",
+description: "Pakistan ka apna App Maker. Dukaan, School aur Personal Apps banao, Link se App banao, sirf Link share karo. By Noman Aziz - Jhang.",
 start_url: "/",
 display: "standalone",
 background_color: "#0F2A44",
@@ -28,7 +28,7 @@ res.send(`<!DOCTYPE html>
 <title>Noman App Studio - Apni App Khud Banao | Jhang</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0F2A44">
-<meta name="description" content="Pakistan ka apna App Maker. Dukaan, School aur Personal Apps banao, sirf Link share karo. By Noman Aziz - Jhang.">
+<meta name="description" content="Pakistan ka apna App Maker. Link se App banao, sirf Link share karo. By Noman Aziz - Jhang.">
 <style>
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#F8FAFC;color:#111}
@@ -43,7 +43,7 @@ body{margin:0;background:#F8FAFC;color:#111}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:14px}
 textarea{height:120px;font-family:monospace}
 button{background:#0F2A44;color:#fff;border:0;padding:13px;border-radius:10px;width:100%;font-weight:700;margin-top:6px;cursor:pointer}
-button.green{background:#047857} button.gold{background:#C9A227;color:#111} button.whats{background:#25D366}
+button.green{background:#047857} button.gold{background:#C9A227;color:#111} button.whats{background:#25D366} button.blue{background:#2563EB}
 iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;background:#fff}
 .miniApp{background:#F8FAFC;margin:10px 0;padding:14px;border-radius:12px;text-align:center;border:1px solid #E6E9EF}
 .iconGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
@@ -56,33 +56,46 @@ iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;backgrou
 .footer{background:#0F2A44;color:#fff;padding:24px 20px;text-align:center;margin-top:12px}
 .footer a{color:#C9A227;text-decoration:none}
 .review{background:#FFFBEB;border:1px solid #FDE68A;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
+.linkBox{background:#EFF6FF;border:1px solid #BFDBFE;padding:14px;border-radius:12px}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">NOMAN <span>APP STUDIO</span></div><div><a href="#maker">App Banao</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
+<div class="header"><div class="logo">NOMAN <span>APP STUDIO</span></div><div><a href="#maker">App Banao</a><a href="#linkMaker">Link Se App</a><a href="#contact">Contact</a></div></div>
 
 <div class="hero">
 <div class="badge">⭐ PAKISTAN KA APNA APP MAKER - JHANG ⭐</div>
 <h1>Apni App Khud Banao<br><span>2 Minute Me, Bilkul FREE</span></h1>
-<p>Dukaan, School ya Personal App banao. Koi APK nahi, koi mushkil nahi. Sirf Link share karo, samne wala Install karega. Ho gaya!</p>
+<p>Dukaan, School ya Link wali App banao. Koi APK nahi, koi mushkil nahi. Sirf Link share karo!</p>
 <button class="gold" onclick="document.getElementById('maker').scrollIntoView({behavior:'smooth'})">🚀 ABHI APP BANAO - FREE</button>
 <button style="background:#fff;color:#0F2A44" onclick="installApp()">📱 APP INSTALL KARO</button>
-<p style="font-size:12px">✅ 100% FREE &nbsp; ✅ Koi Code Nahi Seekhna &nbsp; ✅ 2 Minute Me Tayyar</p>
+<p style="font-size:12px">✅ 100% FREE &nbsp; ✅ Link Se Bhi App Banao &nbsp; ✅ 2 Minute Me Tayyar</p>
 </div>
 
 <div class="box"><h3>✨ Kyun Noman App Studio?</h3><div class="feat">
 <div><div style="font-size:28px">⚡</div><b>2 Minute Me</b><p>Naam likho, Icon chuno, App tayyar!</p></div>
+<div><div style="font-size:28px">🔗</div><b>Link Se App</b><p>Kisi bhi website ka Link daalo, us ki App ban jayegi!</p></div>
 <div><div style="font-size:28px">📤</div><b>Asan Share</b><p>Sirf Link bhejo, APK bhejne ka jhanjhat nahi!</p></div>
-<div><div style="font-size:28px">🎨</div><b>Icon Gallery</b><p>22+ Icons, apni pasand ka chuno!</p></div>
 <div><div style="font-size:28px">🇵🇰</div><b>Pakistani</b><p>Jhang se, apnon ke liye banaya gaya!</p></div>
 </div></div>
 
 <div class="box" style="background:#DCFCE7;border:1px solid #86EFAC">
 <h3>📱 App Install Karo - Play Store Jesi!</h3>
-<p style="font-size:13px;line-height:1.6">Is website ko apne mobile me App banao. Home Screen par Icon aa jayega.</p>
 <button class="green" onclick="installApp()">📱 INSTALL KARO - Home Screen Par Lao</button>
 <button class="whats" onclick="shareApp()">📤 WhatsApp Par Share Karo</button>
 <button onclick="copyLink()">🔗 Link Copy Karo</button>
+</div>
+
+<div class="box" id="linkMaker">
+<h3>🔗 Link Se App Banao - NAYA! Sab Se Asan!</h3>
+<div class="linkBox">
+<p style="font-size:13px;line-height:1.6">Kisi bhi website ka Link daalo, us ki App ban jayegi. Misal: https://google.com ya apni website ka Link.<br><b>APK download nahi karna, bas Link se App banao aur Share karo!</b></p>
+<input id="webLink" placeholder="Website ka Link yahan daalo - Misal: https://google.com">
+<input id="webName" placeholder="App Ka Naam - Misal: Meri Website App">
+<button class="blue" onclick="makeFromLink()">🔗 Link Se App Banao</button>
+<button class="green" onclick="installApp()">📱 Is App Ko Install Karo</button>
+<button class="whats" onclick="shareLinkApp()">📤 Link Wali App Ko Share Karo</button>
+<p style="font-size:12px;color:#666">Link wali App banane ke baad neeche Preview me dekho, phir Save karo aur Share karo.</p>
+</div>
 </div>
 
 <div class="box" id="maker">
@@ -93,13 +106,12 @@ iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;backgrou
 <p>Chuna hua Icon: <span id="selIcon" style="font-size:24px">🛒</span></p>
 <select id="template" onchange="loadTemplate()">
 <option value="">Template Chuno...</option>
-<option value="shop">🛒 Dukaan / Shop App - Best Seller!</option>
+<option value="shop">🛒 Dukaan / Shop App</option>
 <option value="school">🏫 School / Academy App</option>
 <option value="personal">👤 Personal App</option>
-<option value="link">🔗 Link Wali App - Kisi Website Ki App</option>
+<option value="link">🔗 Link Wali App</option>
 <option value="blank">✏️ Khali - Khud Likho</option>
 </select>
-<input id="webLink" placeholder="Agar Link wali App hai to yahan Link daalo" style="display:none">
 <textarea id="appCode" placeholder="Yahan App ka Code likho..."></textarea>
 <button onclick="previewApp()">👀 Preview Dekho</button>
 <button class="green" onclick="saveApp()">✅ App Save Karo</button>
@@ -111,34 +123,28 @@ iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;backgrou
 <h3>3 - Share Karo - APK Ki Zaroorat Nahi!</h3>
 <button class="whats" onclick="shareMyApp()">📤 Is App Ko WhatsApp Par Bhejo</button>
 <button onclick="copyLink()">🔗 Link Copy Karo</button>
-<p style="font-size:12px;color:#666">Samne wala Link kholega, Install dabayega, App ban jayegi. Itna hi asan hai!</p>
 </div>
 
 <div class="box"><h3>4 - Meri Banayi Hui Apps</h3><div id="myApps"></div></div>
 
 <div class="box"><h3>⭐ Log Kya Kehte Hain?</h3>
-<div class="review"><b>Ahmed - Jhang:</b> "Maine apni dukaan ki App 2 minute me bana li. Bohat asan hai!" ⭐⭐⭐⭐⭐</div>
+<div class="review"><b>Ahmed - Jhang:</b> "Maine apni dukaan ki App 2 minute me bana li. Link se bhi bana li!" ⭐⭐⭐⭐⭐</div>
 <div class="review"><b>Fatima - Academy Wali:</b> "School ki App bana kar parents ko Link bhej diya. Sab ne Install kar li!" ⭐⭐⭐⭐⭐</div>
-<div class="review"><b>Ali - Shop Owner:</b> "Pehle APK ka chakkar tha, ab sirf Link bhejna hai. Maza aa gaya!" ⭐⭐⭐⭐⭐</div>
 </div>
 
 <div class="box" id="about">
 <h3>👨‍💼 About - Hum Kaun Hain?</h3>
-<p style="font-size:14px;line-height:1.8"><b>Noman App Studio</b> ko <b>Noman Aziz</b> ne <b>Jhang, Punjab</b> se shuru kiya. Hamara maqsad hai ke Pakistan me har dukaan, har school, har shakhs apni App khud bana sake, bina paise kharch kiye, bina code seekhe.<br><br>Hum kehte hain: <b>"App banana ab sab ka haq hai!"</b></p>
+<p style="font-size:14px;line-height:1.8"><b>Noman App Studio</b> ko <b>Noman Aziz</b> ne <b>Jhang, Punjab</b> se shuru kiya. Har dukaan, har school, har shakhs apni App khud bana sake, bina paise, bina code seekhe.</p>
 </div>
 
 <div class="box" id="contact" style="background:#0F2A44;color:#fff">
-<h3 style="color:#fff">📞 Contact Karo - Hum Se Baat Karo</h3>
-<p style="font-size:14px;line-height:1.8">Koi sawal hai? App banani hai? Hum se rabta karo:<br>📱 WhatsApp: <b>0347-6001005</b><br>📍 Jhang Sadar, Punjab, Pakistan<br>🌐 Website: noman-server-nu.vercel.app</p>
+<h3 style="color:#fff">📞 Contact Karo</h3>
+<p style="font-size:14px;line-height:1.8">📱 WhatsApp: <b>0347-6001005</b><br>📍 Jhang Sadar, Punjab, Pakistan</p>
 <button class="whats" onclick="window.open('https://wa.me/923476001005?text=Salam Noman Bhai! Mujhe App banani hai.','_blank')">💬 WhatsApp Par Message Karo</button>
 <button class="gold" onclick="copyLink()">🔗 Website Ka Link Copy Karo</button>
 </div>
 
-<div class="footer">
-<b>NOMAN APP STUDIO</b><br>
-<span style="font-size:12px;color:#CBD5E1">Made with ❤️ in Jhang, Pakistan - By Noman Aziz<br>© 2026 Noman App Studio. Sab Haq Mehfooz Hain.</span><br>
-<a href="#maker">App Banao</a> | <a href="#about">About</a> | <a href="#contact">Contact</a>
-</div>
+<div class="footer"><b>NOMAN APP STUDIO</b><br><span style="font-size:12px;color:#CBD5E1">Made with ❤️ in Jhang, Pakistan - By Noman Aziz<br>© 2026 Noman App Studio.</span></div>
 
 <script>
 let myApps = JSON.parse(localStorage.getItem('my_maker_apps')||'[]');
@@ -149,14 +155,36 @@ function buildGallery(){
  document.getElementById('iconGrid').innerHTML=h;
 }
 function pickIcon(ic,el){ selIcon=ic; document.getElementById('selIcon').innerText=ic; document.getElementById('previewIcon').innerText=ic; document.querySelectorAll('.iconBtn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); }
+function makeLinkCode(link,name){
+ return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><style>body{margin:0}iframe{width:100%;height:100vh;border:0}</style></head><body><iframe src="'+link+'"></iframe></body></html>';
+}
+function makeFromLink(){
+ let link=document.getElementById('webLink').value.trim();
+ let name=document.getElementById('webName').value.trim() || 'Meri Website App';
+ if(!link){ alert('Pehle Website ka Link daalo!'); return; }
+ if(!link.startsWith('http')){ link='https://'+link; document.getElementById('webLink').value=link; }
+ let code=makeLinkCode(link,name);
+ document.getElementById('appName').value=name;
+ document.getElementById('appCode').value=code;
+ previewApp();
+ myApps.push({name:name,code:code,icon:selIcon,link:link});
+ localStorage.setItem('my_maker_apps',JSON.stringify(myApps));
+ showApps();
+ alert(name+' Ban Gayi! Ab is ko Install karo ya Share karo. Icon: '+selIcon);
+}
+function shareLinkApp(){
+ let link=document.getElementById('webLink').value.trim() || window.location.href;
+ let name=document.getElementById('webName').value.trim() || 'Meri Website App';
+ let text='Meri App dekho: '+name+' - Website Link: '+link+' - Aur App Maker: '+window.location.href+' - Link kholo aur Install dabao! By Noman App Studio';
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
 function loadTemplate(){
  let t=document.getElementById('template').value;
  let code='';
- document.getElementById('webLink').style.display = (t==='link') ? 'block' : 'none';
  if(t==='shop'){ selIcon='🛒'; code='<!DOCTYPE html><html><body style="font-family:Arial;text-align:center;padding:20px"><h1>My Shop</h1><p>Welcome to My Shop<br>Phone: 03476001005</p><button style="width:100%;padding:12px;background:#0F2A44;color:#fff;border:0;border-radius:10px">Order Karo</button></body></html>'; }
  if(t==='school'){ selIcon='🏫'; code='<!DOCTYPE html><html><body style="font-family:Arial;text-align:center;padding:20px"><h1>STEM Academy</h1><p>Learn - Grow - Succeed<br>Phone: 03476001005</p><input placeholder="Bache ka Naam" style="width:100%;padding:12px"><button style="width:100%;padding:12px;background:#047857;color:#fff;border:0;border-radius:10px;margin-top:8px">Admission Lo</button></body></html>'; }
  if(t==='personal'){ selIcon='👤'; code='<!DOCTYPE html><html><body style="font-family:Arial;text-align:center;padding:20px"><h1>Meri App</h1><p>Ye meri pehli app hai jo maine khud banayi hai!</p></body></html>'; }
- if(t==='link'){ selIcon='🔗'; code=''; }
+ if(t==='link'){ selIcon='🔗'; code=''; document.getElementById('linkMaker').scrollIntoView({behavior:'smooth'}); alert('Link wali App banani hai? Upar Link Se App Banao wale box me Link daalo!'); }
  if(t==='blank'){ code=''; }
  document.getElementById('appCode').value=code;
  document.getElementById('selIcon').innerText=selIcon; document.getElementById('previewIcon').innerText=selIcon;
@@ -164,12 +192,6 @@ function loadTemplate(){
 }
 function previewApp(){
  let code=document.getElementById('appCode').value;
- let link=document.getElementById('webLink').value.trim();
- if(document.getElementById('template').value==='link' && link){
-   if(!link.startsWith('http')) link='https://'+link;
-   code='<!DOCTYPE html><html><head><style>body{margin:0}iframe{width:100%;height:100vh;border:0}</style></head><body><iframe src="'+link+'"></iframe></body></html>';
-   document.getElementById('appCode').value=code;
- }
  let f=document.getElementById('previewFrame');
  let doc=f.contentDocument || f.contentWindow.document;
  doc.open(); doc.write(code); doc.close();
@@ -177,9 +199,7 @@ function previewApp(){
 function saveApp(){
  let n=document.getElementById('appName').value || 'Meri App';
  let c=document.getElementById('appCode').value;
- previewApp();
- c=document.getElementById('appCode').value;
- if(!c){ alert('Pehle Template chuno!'); return; }
+ if(!c){ alert('Pehle Template chuno ya Link se App banao!'); return; }
  myApps.push({name:n,code:c,icon:selIcon});
  localStorage.setItem('my_maker_apps',JSON.stringify(myApps));
  alert(n+' Save Ho Gayi! Icon: '+selIcon);
@@ -194,7 +214,7 @@ function copyLink(){
 }
 function shareApp(){
  let link=window.location.href;
- let text='Noman App Studio dekho! Is se apni App khud banao, 2 minute me, FREE - By Noman Aziz Jhang: '+link;
+ let text='Noman App Studio dekho! Is se apni App khud banao, Link se bhi App banao, 2 minute me, FREE - By Noman Aziz Jhang: '+link;
  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
 function shareMyApp(){
@@ -208,7 +228,7 @@ function showApps(){
  if(myApps.length===0){ h='<p style="color:#888;font-size:13px">Abhi koi app nahi banayi.</p>'; }
  else{
   myApps.forEach((a,i)=>{
-   h+='<div class="miniApp"><div style="font-size:40px">'+(a.icon||'📱')+'</div><h3>'+a.name+'</h3><button onclick="openMyApp('+i+')">App Kholo</button><button class="whats" onclick="shareSaved('+i+')">📤 Share Karo</button><button style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="deleteApp('+i+')">Delete Karo</button></div>';
+   h+='<div class="miniApp"><div style="font-size:40px">'+(a.icon||'📱')+'</div><h3>'+a.name+'</h3>'+(a.link?'<p style="font-size:11px;color:#666">'+a.link+'</p>':'')+'<button onclick="openMyApp('+i+')">App Kholo</button><button class="whats" onclick="shareSaved('+i+')">📤 Share Karo</button><button style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="deleteApp('+i+')">Delete Karo</button></div>';
   });
  }
  document.getElementById('myApps').innerHTML=h;
@@ -217,7 +237,7 @@ function openMyApp(i){ let w=window.open('','_blank'); w.document.write(myApps[i
 function shareSaved(i){
  let a=myApps[i];
  let link=window.location.href;
- let text='Meri App dekho: '+a.name+' - '+link+' - Link kholo aur Install dabao! By Noman App Studio';
+ let text='Meri App dekho: '+a.name+' - '+(a.link||link)+' - Link kholo aur Install dabao! By Noman App Studio';
  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
 function deleteApp(i){ if(confirm('Delete karna hai?')){ myApps.splice(i,1); localStorage.setItem('my_maker_apps',JSON.stringify(myApps)); showApps(); } }
