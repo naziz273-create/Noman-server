@@ -25,6 +25,7 @@ button.gold{background:#C9A227;color:#111}
 button.orange{background:#EA580C}
 button.purple{background:#7C3AED}
 button.blue{background:#2563EB}
+button.red{background:#DC2626}
 iframe{width:100%;height:280px;border:1px solid #ddd;border-radius:10px;background:#fff}
 .miniApp{background:#F8FAFC;margin:10px 0;padding:14px;border-radius:12px;text-align:center;border:1px solid #E6E9EF}
 .iconGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
@@ -35,20 +36,41 @@ iframe{width:100%;height:280px;border:1px solid #ddd;border-radius:10px;backgrou
 .colorBtn{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ddd;cursor:pointer}
 .colorBtn.sel{border:3px solid #000}
 .linkBox{background:#EFF6FF;border:1px solid #BFDBFE;padding:14px;border-radius:12px}
+.apkBox{background:#FEF3C7;border:1px solid #F59E0B;padding:14px;border-radius:12px}
+.step{background:#fff;padding:10px;border-radius:10px;margin:6px 0;font-size:13px;line-height:1.6;border-left:4px solid #047857}
+#apkBuilder{display:none}
+#apkFrame{height:500px}
 </style>
 </head>
 <body>
 <div class="header"><h1>MY APP MAKER</h1><p>Apni App Khud Banao - By Noman Aziz - Jhang</p></div>
 
 <div class="box">
-<h3>🔗 Link Se APK Banao - NAYA!</h3>
+<h3>🏭 APK Builder - Meri Website Ke Andar Hi!</h3>
+<div class="apkBox">
+<p style="font-size:13px;line-height:1.6"><b>Ab bahar kahin nahi jana! Sab yahin hoga.</b></p>
+<div class="step"><b>Step 1:</b> App banao ya Link daalo.</div>
+<div class="step"><b>Step 2:</b> <b>APK Banao - Yahi Se</b> dabao. Tumhari file tayyar ho jayegi.</div>
+<div class="step"><b>Step 3:</b> Neeche hi Builder khul jayega. Wahi se <b>APK Download</b> karo, Play Store jesi APK!</div>
+<button class="red" onclick="openInnerBuilder()">🏭 APK Banao - Yahi Se - Meri Website Me Hi</button>
+<button class="blue" onclick="installAsApp()">📱 Is App Ko Mobile Me Install Karo - Play Store Jesi</button>
+<div id="apkBuilder">
+<h4>👇 APK Builder - Yahi Khul Gaya Hai, Bahar Nahi Gaye:</h4>
+<iframe id="apkFrame" src=""></iframe>
+<button onclick="closeInnerBuilder()" style="background:#fff;color:#B91C1C;border:1px solid #B91C1C">Builder Band Karo</button>
+</div>
+<p id="apkStatus" style="font-size:12px;color:#047857;font-weight:700"></p>
+</div>
+</div>
+
+<div class="box">
+<h3>🔗 Link Se APK Banao</h3>
 <div class="linkBox">
-<p style="font-size:13px;color:#333;line-height:1.6">Kisi bhi website ka link daalo, us ki APK ban jayegi.<br>Misal: https://noman-server-nu.vercel.app</p>
-<input id="webLink" placeholder="Website ka Link yahan daalo - Misal: https://google.com">
+<input id="webLink" placeholder="Website ka Link - Misal: https://google.com">
 <input id="webName" placeholder="App Ka Naam - Misal: Meri Website App">
 <button class="blue" onclick="makeFromLink()">🔗 Link Se App Banao</button>
 <button class="green" onclick="downloadLinkApp()">📥 Link Wali App Download Karo</button>
-<button class="purple" onclick="apkFromLink()">📲 Link Wali App Ki APK Banao</button>
+<button class="purple" onclick="apkFromLink()">📲 Link Wali App Ki APK Banao - Yahi Se</button>
 </div>
 </div>
 
@@ -75,7 +97,7 @@ iframe{width:100%;height:280px;border:1px solid #ddd;border-radius:10px;backgrou
 <div class="box">
 <h3>3 - Download + APK Banao</h3>
 <button class="green" onclick="downloadHTML()">📥 1 - HTML Download Karo</button>
-<button class="purple" onclick="makeAPK()">📲 2 - APK Banao - FREE</button>
+<button class="purple" onclick="makeAPK()">📲 2 - APK Banao - Yahi Se</button>
 <button class="orange" onclick="copyCode()">📋 3 - Code Copy Karo</button>
 </div>
 <div class="box"><h3>4 - Meri Banayi Hui Apps</h3><div id="myApps"></div></div>
@@ -92,6 +114,32 @@ function buildGallery(){
 }
 function pickIcon(ic,el){ selIcon=ic; document.getElementById('selIcon').innerText=ic; document.getElementById('previewIcon').innerText=ic; document.querySelectorAll('.iconBtn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); }
 function pickColor(cl,el){ selColor=cl; document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); }
+function getCurrentCode(){
+ let n=document.getElementById('appName').value || 'Meri App';
+ let c=document.getElementById('appCode').value;
+ return {name:n,code:c};
+}
+function downloadCurrent(){
+ let d=getCurrentCode();
+ if(!d.code){ alert('Pehle App banao! Upar Template chuno ya Link daalo.'); return null; }
+ let blob=new Blob([d.code],{type:'text/html'});
+ let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+ a.download=d.name.replace(/\\s+/g,'-').toLowerCase()+'.html';
+ document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ return d;
+}
+function openInnerBuilder(){
+ let d=downloadCurrent(); if(!d) return;
+ document.getElementById('apkBuilder').style.display='block';
+ document.getElementById('apkFrame').src='https://www.pwabuilder.com/';
+ document.getElementById('apkStatus').innerText='✅ '+d.name+' ki file tayyar hai! Ab neeche wale Builder me us file ko Upload kar do. Tum abhi bhi meri website ke andar hi ho, bahar nahi gaye.';
+ document.getElementById('apkBuilder').scrollIntoView({behavior:'smooth'});
+ alert(d.name+' tayyar hai! Ab neeche hi Builder khul gaya hai, isi me APK banao. Bahar nahi jana.');
+}
+function closeInnerBuilder(){ document.getElementById('apkBuilder').style.display='none'; document.getElementById('apkFrame').src=''; }
+function installAsApp(){
+ alert('Mobile me Install karne ke liye: Browser ke 3 dot (⋮) dabao > Add to Home Screen / Install App dabao. Tumhari App Home Screen par aa jayegi, bilkul Play Store wali App jesi, bina APK ke!');
+}
 function makeLinkCode(link,name){
  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><style>body{margin:0}iframe{width:100%;height:100vh;border:0}</style></head><body><iframe src="'+link+'"></iframe></body></html>';
 }
@@ -107,7 +155,7 @@ function makeFromLink(){
  myApps.push({name:name,code:code,icon:selIcon,color:selColor,link:link});
  localStorage.setItem('my_maker_apps',JSON.stringify(myApps));
  showApps();
- alert(name+' Ban Gayi! Ab neeche se Download ya APK banao. Icon: '+selIcon);
+ alert(name+' Ban Gayi! Ab APK Builder se isi website me APK banao.');
 }
 function downloadLinkApp(){
  let link=document.getElementById('webLink').value.trim();
@@ -115,11 +163,9 @@ function downloadLinkApp(){
  if(!link){ alert('Pehle Link daalo!'); return; }
  if(!link.startsWith('http')){ link='https://'+link; }
  let code=makeLinkCode(link,name);
- let blob=new Blob([code],{type:'text/html'});
- let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
- a.download=name.replace(/\\s+/g,'-').toLowerCase()+'.html';
- document.body.appendChild(a); a.click(); document.body.removeChild(a);
- alert(name+' Download Ho Gayi! Ab is ko AppsGeyser par daal do, APK ban jayegi.');
+ document.getElementById('appCode').value=code;
+ document.getElementById('appName').value=name;
+ downloadCurrent();
 }
 function apkFromLink(){
  let link=document.getElementById('webLink').value.trim();
@@ -127,12 +173,9 @@ function apkFromLink(){
  if(!link){ alert('Pehle Link daalo!'); return; }
  if(!link.startsWith('http')){ link='https://'+link; }
  let code=makeLinkCode(link,name);
- let blob=new Blob([code],{type:'text/html'});
- let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
- a.download=name.replace(/\\s+/g,'-').toLowerCase()+'.html';
- document.body.appendChild(a); a.click(); document.body.removeChild(a);
- setTimeout(()=>{ window.open('https://www.pwabuilder.com/','_blank'); },600);
- alert(name+' ki HTML Download Ho Gayi! Ab PWABuilder se APK banao.');
+ document.getElementById('appCode').value=code;
+ document.getElementById('appName').value=name;
+ openInnerBuilder();
 }
 function loadTemplate(){
  let t=document.getElementById('template').value;
@@ -157,30 +200,11 @@ function saveApp(){
  if(!c){ alert('Pehle Code likho ya Template chuno!'); return; }
  myApps.push({name:n,code:c,icon:selIcon,color:selColor});
  localStorage.setItem('my_maker_apps',JSON.stringify(myApps));
- alert(n+' Save Ho Gayi! Icon: '+selIcon);
+ alert(n+' Save Ho Gayi!');
  showApps();
 }
-function downloadHTML(){
- let n=document.getElementById('appName').value || 'Meri App';
- let c=document.getElementById('appCode').value;
- if(!c){ alert('Pehle App banao!'); return; }
- let blob=new Blob([c],{type:'text/html'});
- let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
- a.download=n.replace(/\\s+/g,'-').toLowerCase()+'.html';
- document.body.appendChild(a); a.click(); document.body.removeChild(a);
- alert(n+' Download Ho Gayi!');
-}
-function makeAPK(){
- let n=document.getElementById('appName').value || 'Meri App';
- let c=document.getElementById('appCode').value;
- if(!c){ alert('Pehle App banao!'); return; }
- let blob=new Blob([c],{type:'text/html'});
- let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
- a.download=n.replace(/\\s+/g,'-').toLowerCase()+'.html';
- document.body.appendChild(a); a.click(); document.body.removeChild(a);
- setTimeout(()=>{ window.open('https://www.pwabuilder.com/','_blank'); },600);
- alert(n+' ki HTML Download Ho Gayi! Ab PWABuilder se APK banao.');
-}
+function downloadHTML(){ downloadCurrent(); }
+function makeAPK(){ openInnerBuilder(); }
 function copyCode(){
  let c=document.getElementById('appCode').value;
  navigator.clipboard.writeText(c).then(()=>{ alert('Code Copy Ho Gaya!'); });
@@ -190,7 +214,7 @@ function showApps(){
  if(myApps.length===0){ h='<p style="color:#888;font-size:13px">Abhi koi app nahi banayi.</p>'; }
  else{
   myApps.forEach((a,i)=>{
-   h+='<div class="miniApp"><div style="font-size:40px">'+(a.icon||'📱')+'</div><h3>'+a.name+'</h3>'+(a.link?'<p style="font-size:11px;color:#666">'+a.link+'</p>':'')+'<button onclick="openMyApp('+i+')">App Kholo</button><button class="green" onclick="downloadSaved('+i+')">📥 Download Karo</button><button class="purple" onclick="apkSaved('+i+')">📲 Is Ki APK Banao</button><button style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="deleteApp('+i+')">Delete Karo</button></div>';
+   h+='<div class="miniApp"><div style="font-size:40px">'+(a.icon||'📱')+'</div><h3>'+a.name+'</h3>'+(a.link?'<p style="font-size:11px;color:#666">'+a.link+'</p>':'')+'<button onclick="openMyApp('+i+')">App Kholo</button><button class="green" onclick="downloadSaved('+i+')">📥 Download Karo</button><button class="purple" onclick="apkSaved('+i+')">📲 Is Ki APK Banao - Yahi Se</button><button style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="deleteApp('+i+')">Delete Karo</button></div>';
   });
  }
  document.getElementById('myApps').innerHTML=h;
@@ -204,12 +228,8 @@ function downloadSaved(i){
  alert(a.name+' Download Ho Gayi!');
 }
 function apkSaved(i){
- let a=myApps[i]; let blob=new Blob([a.code],{type:'text/html'});
- let link=document.createElement('a'); link.href=URL.createObjectURL(blob);
- link.download=a.name.replace(/\\s+/g,'-').toLowerCase()+'.html';
- document.body.appendChild(link); link.click(); document.body.removeChild(link);
- setTimeout(()=>{ window.open('https://www.pwabuilder.com/','_blank'); },600);
- alert(a.name+' ki HTML Download Ho Gayi! Ab PWABuilder se APK banao.');
+ let a=myApps[i]; document.getElementById('appName').value=a.name; document.getElementById('appCode').value=a.code;
+ openInnerBuilder();
 }
 function deleteApp(i){ if(confirm('Delete karna hai?')){ myApps.splice(i,1); localStorage.setItem('my_maker_apps',JSON.stringify(myApps)); showApps(); } }
 buildGallery(); showApps();
