@@ -55,9 +55,9 @@ iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;backgrou
 <body>
 <div class="header"><div class="logo">NOMAN <span>APP STUDIO</span></div></div>
 <div class="hero">
-<div class="badge">⭐ APNA BUILDER - KISI PAR DEPEND NAHI ⭐</div>
+<div class="badge">⭐ APNA BUILDER - PURANI APP PAR BHI ⭐</div>
 <h1>Apni App Khud Banao<br><span>Apne Builder Se APK Banao</span></h1>
-<p>Ab <b>koi AppsGeyser nahi!</b> Sirf tumhara apna Builder!</p>
+<p>Ab <b>purani App par bhi Builder</b> chalega! Koi AppsGeyser nahi!</p>
 <button class="gold" onclick="document.getElementById('maker').scrollIntoView({behavior:'smooth'})">🚀 ABHI APP BANAO - FREE</button>
 <button class="red" onclick="downloadAPKDirect()">⬇️ STUDIO APK - GitHub Wali</button>
 </div>
@@ -114,7 +114,7 @@ iframe{width:100%;height:260px;border:1px solid #ddd;border-radius:10px;backgrou
 
 <div class="box"><h3>2 - Preview</h3><div class="bigIcon" id="previewIcon">🛒</div><iframe id="previewFrame"></iframe></div>
 <div class="box"><h3>3 - Share Karo</h3><button class="whats" onclick="shareMyApp()">📤 WhatsApp Par Bhejo</button><button onclick="copyLink()">🔗 Link Copy Karo</button></div>
-<div class="box"><h3>4 - Meri Banayi Hui Apps</h3><div id="myApps"></div></div>
+<div class="box"><h3>4 - Meri Banayi Hui Apps - Har App Par Builder!</h3><div id="myApps"></div></div>
 <div class="box"><h3>👨‍💼 About</h3><p style="font-size:14px;line-height:1.8"><b>Noman App Studio</b> - <b>Noman Aziz</b>, <b>Jhang</b>. Apna Builder, kisi par depend nahi!</p></div>
 <div class="box" style="background:#0F2A44;color:#fff"><h3 style="color:#fff">📞 Contact</h3><p>📱 WhatsApp: <b>0347-6001005</b><br>📍 Jhang Sadar, Punjab</p><button class="whats" onclick="window.open('https://wa.me/923476001005?text=Salam Noman Bhai! Mujhe App banani hai.','_blank')">💬 WhatsApp Karo</button></div>
 <div class="footer"><b>NOMAN APP STUDIO</b><br><span style="font-size:12px;color:#CBD5E1">Apna Builder - Made with ❤️ in Jhang - By Noman Aziz<br>© 2026</span></div>
@@ -156,6 +156,16 @@ async function openOwnBuilder(){
  navigator.clipboard.writeText(appUrl);
  alert('Tumhari App ka Link Copy ho gaya: ' + appUrl + '\\n\\nAb Builder khul raha hai, wahan:\\n1. Run workflow dabao\\n2. App Name: ' + n + ' likho\\n3. App URL me ye Link paste karo\\n4. Run dabao!');
  window.open('https://github.com/naziz273-create/Noman-server/actions/workflows/build-apk.yml', '_blank');
+}
+// *** HAL 2 - PURANI APP PAR BHI BUILDER ***
+async function openBuilderForSaved(i){
+ let a = myApps[i];
+ document.getElementById('appName').value = a.name;
+ document.getElementById('appCode').value = a.code;
+ if(a.icon) { selIcon = a.icon; document.getElementById('selIcon').innerText = a.icon; document.getElementById('previewIcon').innerText = a.icon; buildGallery(); }
+ document.getElementById('maker').scrollIntoView({behavior:'smooth'});
+ // Thora wait karke Builder kholo, taake Code load ho jaye
+ setTimeout(()=>{ openOwnBuilder(); }, 500);
 }
 function downloadUserApp(){
  let n = document.getElementById('appName').value.trim() || document.getElementById('webName').value.trim() || 'Meri-App';
@@ -215,7 +225,7 @@ function copyLink(){ let link=window.location.href; navigator.clipboard.writeTex
 function shareMyApp(){ let n=document.getElementById('appName').value || 'Meri App'; let link=window.location.href; let text='Meri App dekho: '+n+' - '+link+' - By Noman App Studio'; window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
 function showApps(){
  let h=''; if(myApps.length===0){ h='<p style="color:#888;font-size:13px">Abhi koi app nahi banayi.</p>'; }
- else{ myApps.forEach((a,i)=>{ h+='<div class="miniApp"><div style="font-size:40px">'+(a.icon||'📱')+'</div><h3>'+a.name+'</h3><button onclick="openMyApp('+i+')">App Kholo</button><button class="orange" onclick="downloadSavedApp('+i+')">⬇️ Download Karo</button><button class="red" onclick="downloadAPKDirect()">⬇️ Studio APK</button><button class="whats" onclick="shareSaved('+i+')">📤 Share Karo</button><button style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="deleteApp('+i+')">Delete Karo</button></div>'; }); }
+ else{ myApps.forEach((a,i)=>{ h+='<div class="miniApp"><div style="font-size:40px">'+(a.icon||'📱')+'</div><h3>'+a.name+'</h3><button onclick="openMyApp('+i+')">App Kholo</button><button class="purple" onclick="openBuilderForSaved('+i+')">🏭 IS APP KA APK BANAO - Apna Builder</button><button class="orange" onclick="downloadSavedApp('+i+')">⬇️ Download Karo</button><button class="red" onclick="downloadAPKDirect()">⬇️ Studio APK</button><button class="whats" onclick="shareSaved('+i+')">📤 Share Karo</button><button style="background:#fff;color:#B91C1C;border:1px solid #B91C1C" onclick="deleteApp('+i+')">Delete Karo</button></div>'; }); }
  document.getElementById('myApps').innerHTML=h;
 }
 function openMyApp(i){ let w=window.open('','_blank'); w.document.write(myApps[i].code); }
