@@ -144,7 +144,6 @@ async function saveToServer(name, code){
  document.getElementById('linkAppUrl').innerHTML = 'App Link: <b>'+lastSavedUrl+'</b>';
  return lastSavedUrl;
 }
-// APNA BUILDER KHOLO - Koi AppsGeyser nahi!
 async function openOwnBuilder(){
  let n = document.getElementById('appName').value.trim() || document.getElementById('webName').value.trim() || 'Meri-App';
  let c = document.getElementById('appCode').value.trim();
