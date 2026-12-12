@@ -28,13 +28,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK Setup
-        uses: android-actions/setup-android@v3
-
       - name: Apna APK Banao
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
         run: |
           npm install -g @capacitor/cli
           rm -rf my-app
