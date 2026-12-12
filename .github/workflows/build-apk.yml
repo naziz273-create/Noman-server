@@ -1,4 +1,4 @@
-name: Apna Builder - APK Banao
+Name: Apna Builder - APK Banao
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Apna APK Banao
         env:
