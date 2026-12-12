@@ -1,0 +1,51 @@
+name: Apna Builder - APK Banao
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: 'App Ka Naam'
+        required: true
+        default: 'Meri App'
+      app_url:
+        description: 'App Ka Link'
+        required: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node Setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java Setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Apna APK Banao
+        run: |
+          npm install -g @capacitor/cli
+          mkdir my-app
+          cd my-app
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "MyApp" com.noman.appstudio --web-dir=www
+          mkdir www
+          echo "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>App</title></head><body style='margin:0'><iframe src='${{ inputs.app_url }}' style='width:100%;height:100vh;border:0'></iframe></body></html>" > www/index.html
+          npx cap add android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../MyApp.apk
+
+      - name: APK Upload Karo
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyApp-APK
+          path: my-app/*.apk
