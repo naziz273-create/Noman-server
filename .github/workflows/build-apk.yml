@@ -29,9 +29,6 @@ jobs:
           java-version: '17'
 
       - name: Apna APK Banao
-        env:
-          ANDROID_HOME: /usr/lib/android-sdk
-          ANDROID_SDK_ROOT: /usr/lib/android-sdk
         run: |
           npm install -g @capacitor/cli
           rm -rf my-app
