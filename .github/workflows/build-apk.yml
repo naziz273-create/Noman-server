@@ -1,4 +1,4 @@
-Name: Apna Builder - APK Banao
+name: Apna Builder - APK Banao
 
 on:
   workflow_dispatch:
@@ -43,17 +43,16 @@ jobs:
             *) CLEAN_URL="https://$CLEAN_URL" ;;
           esac
 
-          npm install -g @capacitor/cli
           mkdir -p my-app/www
-          cat <<EOF > my-app/www/index.html
+          cat <<'EOF' > my-app/www/index.html
           <!DOCTYPE html>
           <html>
           <head>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>${SAFE_NAME}</title>
+            <title>Loading...</title>
           </head>
-          <body style="margin:0;padding:0;overflow:hidden;">
-            <iframe src="${CLEAN_URL}" style="width:100vw;height:100vh;border:0;" allow="fullscreen; geolocation; microphone; camera"></iframe>
+          <body style="font-family:sans-serif;text-align:center;padding-top:40px;">
+            <p>Loading app...</p>
           </body>
           </html>
           EOF
@@ -62,6 +61,19 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "$SAFE_NAME" com.noman.appstudio --web-dir=www
+
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "com.noman.appstudio",
+            "appName": "${SAFE_NAME}",
+            "webDir": "www",
+            "server": {
+              "url": "${CLEAN_URL}",
+              "cleartext": true
+            }
+          }
+          EOF
+
           npx cap add android
 
           SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
