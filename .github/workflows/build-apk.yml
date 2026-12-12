@@ -29,22 +29,47 @@ jobs:
           java-version: '17'
 
       - name: Apna APK Banao
+        env:
+          APP_NAME: ${{ inputs.app_name }}
+          APP_URL: ${{ inputs.app_url }}
         run: |
+          set -e
+          SAFE_NAME=$(echo "$APP_NAME" | tr -cd '[:alnum:] _-' | xargs)
+          [ -z "$SAFE_NAME" ] && SAFE_NAME="Meri App"
+
+          CLEAN_URL="$APP_URL"
+          case "$CLEAN_URL" in
+            http://*|https://*) ;;
+            *) CLEAN_URL="https://$CLEAN_URL" ;;
+          esac
+
           npm install -g @capacitor/cli
-          rm -rf my-app
-          mkdir my-app
+          mkdir -p my-app/www
+          cat <<EOF > my-app/www/index.html
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>${SAFE_NAME}</title>
+          </head>
+          <body style="margin:0;padding:0;overflow:hidden;">
+            <iframe src="${CLEAN_URL}" style="width:100vw;height:100vh;border:0;" allow="fullscreen; geolocation; microphone; camera"></iframe>
+          </body>
+          </html>
+          EOF
+
           cd my-app
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "MyApp" com.noman.appstudio --web-dir=www
-          mkdir -p www
-          echo "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>App</title></head><body style='margin:0'><iframe src='${{ inputs.app_url }}' style='width:100%;height:100vh;border:0'></iframe></body></html>" > www/index.html
+          npx cap init "$SAFE_NAME" com.noman.appstudio --web-dir=www
           npx cap add android
-          echo "sdk.dir=/usr/lib/android-sdk" > android/local.properties
+
+          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "sdk.dir=$SDK_PATH" > android/local.properties
+
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          ls -R app/build/outputs/apk/debug/
           cp app/build/outputs/apk/debug/app-debug.apk ../MyApp.apk
 
       - name: APK Upload Karo
