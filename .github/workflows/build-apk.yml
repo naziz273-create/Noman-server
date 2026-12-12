@@ -28,9 +28,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK Setup
-        uses: android-actions/setup-android@v3
-
       - name: Apna APK Banao
         run: |
           npm install -g @capacitor/cli
@@ -43,7 +40,7 @@ jobs:
           mkdir -p www
           echo "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>App</title></head><body style='margin:0'><iframe src='${{ inputs.app_url }}' style='width:100%;height:100vh;border:0'></iframe></body></html>" > www/index.html
           npx cap add android
-          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          echo "sdk.dir=/usr/lib/android-sdk" > android/local.properties
           cat android/local.properties
           cd android
           chmod +x gradlew
